@@ -3,3 +3,4 @@ requests==2.32.4
 pandas==2.3.0
 pyarrow==21.0.0
 python-dotenv==1.1.0
+huggingface_hub>=0.34,<1

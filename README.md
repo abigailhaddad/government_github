@@ -20,6 +20,10 @@ A visualization tool that tracks public GitHub activity for 32 federal agencies,
 3. **Data validation** - Ensures data quality and structure integrity
 4. **Interactive visualization** - GitHub-style heatmap with sortable metrics
 
+## Daily history
+
+The site only shows the latest run. Each day's `github_activity.json` is also saved to the public Hugging Face dataset [abigailhaddad/federal-github-activity](https://huggingface.co/datasets/abigailhaddad/federal-github-activity) as `daily/<date>.json`, starting Dec 5, 2026 (`save_to_hf.py`). Earlier days can be copied out of past Cloudflare Pages deployments (manual workflow `recover-history.yml`); the site moved to Cloudflare on Nov 6, 2026, so nothing before that can be recovered this way.
+
 ## 🛠 Technology Stack
 
 - **Frontend**: Vanilla HTML/CSS/JavaScript with responsive design

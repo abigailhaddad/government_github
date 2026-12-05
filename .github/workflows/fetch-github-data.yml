@@ -74,9 +74,17 @@ jobs:
             sys.exit(1)
         "
         
-    # The refreshed data is not committed. fetch_github_activity.py writes
-    # github_activity.json from scratch on every run and never reads the previous
-    # copy, so nothing is preserved by committing it. The site ships straight from
+    # Every day's file is kept on Hugging Face (abigailhaddad/federal-github-activity, daily/<date>.json),
+    # because the fetch rewrites the file from scratch and the site only has the latest copy. Secret: HF_TOKEN.
+    # save_to_hf.py fails the run if HF_TOKEN is missing or the upload doesn't read back the same.
+    - name: Save the day's data to Hugging Face
+      env:
+        HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      run: python save_to_hf.py daily
+
+    # The refreshed data is not committed to git (Hugging Face holds the history,
+    # above). fetch_github_activity.py writes github_activity.json from scratch on
+    # every run and never reads the previous copy. The site ships straight from
     # the working tree: the deploy step below uploads the deploy/ folder as it
     # stands after the fetch.
 
